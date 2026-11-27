@@ -2089,7 +2089,7 @@ CASE ('otracers  ')
          endif
       else
 #endif
-
+        if (j> 2) then
         if (use_transit) then
 !         Transient tracers
           select case (tracers%data(j)%ID)
@@ -2109,6 +2109,7 @@ CASE ('otracers  ')
         else
 !         Other passive but not transient tracers
           call def_stream((/mesh%nl-1, mesh%nod2D/),  (/mesh%nl-1, partit%myDim_nod2D/),  'tra_'//id_string, 'passive tracer ID='//id_string, 'n/a', tracers%data(j)%values(:,:), io_list(i)%freq, io_list(i)%unit, io_list(i)%precision, partit, mesh)
+        end if
         end if
 
 #if defined(__recom)
